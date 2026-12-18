@@ -1,0 +1,25 @@
+nodeSelector: {workload: platform}
+upgradeCRDs: false
+cleanUpCRDs: false
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.14.0
+    volumeMounts:
+      - {name: plugins, mountPath: /target}
+credentials:
+  useSecret: true
+  existingSecret: velero-oci
+configuration:
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: REPLACE_BUCKET
+      default: true
+      config:
+        region: ap-tokyo-1
+        s3ForcePathStyle: "true"
+        s3Url: https://REPLACE_NAMESPACE.compat.objectstorage.ap-tokyo-1.oraclecloud.com
+  volumeSnapshotLocation: []
+snapshotsEnabled: false
+deployNodeAgent: false
+schedules: {}

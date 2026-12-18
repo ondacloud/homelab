@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authentik
+  namespace: argocd
+spec:
+  project: authentik
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: authentik
+  sources:
+    - repoURL: https://charts.goauthentik.io
+      chart: authentik
+      targetRevision: "2026.11.1"
+      helm:
+        releaseName: authentik
+        valueFiles:
+          - $values/platform/authentik/values.yaml
+    - repoURL: https://github.com/ondacloud/homelab.git
+      targetRevision: main
+      ref: values
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
