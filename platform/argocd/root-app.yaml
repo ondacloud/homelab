@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/ondacloud/homelab.git
     targetRevision: main
-    path: applications
+    path: apps
     directory:
       recurse: false
   destination:

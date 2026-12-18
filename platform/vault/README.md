@@ -8,11 +8,11 @@ kubectl config current-context
 kubectl get nodes -l workload=platform
 kubectl get sc local-path
 kubectl get ns
-kubectl apply -f bootstrap/vault/prerequisites.yaml
+kubectl apply -f platform/vault/prerequisites.yaml
 kubectl wait -n vault --for=condition=Ready certificate/vault-server --timeout=180s
 ```
 
-Merge the PR into main after the certificate is ready. The homelab root app discovers both applications. Check for sync errors. Vault stays unready until initialized and unsealed.
+Apply platform/argocd/root-app.yaml after the certificate is ready. The homelab root app discovers both applications. Check for sync errors. Vault stays unready until initialized and unsealed.
 
 ```bash
 kubectl get applications -n argocd
@@ -52,7 +52,7 @@ Back on the control plane, copy only the public CA certificate. Wait for VSO bef
 
 ```bash
 CA=$(kubectl get secret vault-ca -n vault -o jsonpath='{.data.tls\.crt}') && test -n "$CA" && printf '{"apiVersion":"v1","kind":"Secret","metadata":{"name":"vault-ca-public","namespace":"vault-check"},"data":{"ca.crt":"%s"}}\n' "$CA" | kubectl apply -f -
-kubectl apply -f bootstrap/vault/check.yaml
+kubectl apply -f platform/vault/check.yaml
 kubectl wait -n vault-check --for=create secret/vault-check --timeout=180s
 kubectl get secret vault-check -n vault-check -o jsonpath='{.data.marker}' | base64 -d
 echo
