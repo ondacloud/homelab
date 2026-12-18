@@ -5,4 +5,4 @@ metadata:
   namespace: gitops-check
 data:
   source: ondacloud/homelab
-  revision: "1"
+  revision: "2"
