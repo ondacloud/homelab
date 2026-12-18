@@ -38,12 +38,12 @@ vault secrets enable -path=secret kv-v2
 vault auth enable kubernetes
 vault write auth/kubernetes/config kubernetes_host=https://kubernetes.default.svc:443
 vault policy write vault-check - <<'HCL'
-path "secret/data/gitops-check" {
+path "secret/data/vault-check" {
   capabilities = ["read"]
 }
 HCL
 vault write auth/kubernetes/role/vault-check bound_service_account_names=vault-check bound_service_account_namespaces=vault-check audience=vault policies=vault-check ttl=15m
-vault kv put secret/gitops-check marker=sync-ok
+vault kv put secret/vault-check marker=sync-ok
 unset VAULT_TOKEN
 exit
 ```
