@@ -1,0 +1,16 @@
+global:
+  nodeSelector: {workload: platform}
+authentik:
+  existingSecret:
+    secretName: authentik-config
+postgresql:
+  enabled: false
+server:
+  replicas: 1
+  ingress: {enabled: false}
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+worker:
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}

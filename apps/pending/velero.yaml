@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: velero
+  namespace: argocd
+spec:
+  project: velero
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: velero
+  sources:
+    - repoURL: https://vmware-tanzu.github.io/helm-charts
+      chart: velero
+      targetRevision: "12.2.6"
+      helm:
+        releaseName: velero
+        valueFiles:
+          - $values/platform/velero/values.yaml
+    - repoURL: https://github.com/ondacloud/homelab.git
+      targetRevision: main
+      ref: values
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true

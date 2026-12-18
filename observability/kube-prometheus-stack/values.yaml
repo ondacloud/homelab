@@ -1,0 +1,39 @@
+# K3s embeds these components. Avoid creating Services in kube-system.
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeEtcd: {enabled: false}
+kubeProxy: {enabled: false}
+coreDns: {enabled: false}
+alertmanager: {enabled: false}
+prometheusOperator:
+  nodeSelector: {workload: platform}
+prometheus:
+  prometheusSpec:
+    nodeSelector: {workload: platform}
+    retention: 7d
+    retentionSize: 4GB
+    resources:
+      requests: {cpu: 150m, memory: 512Mi}
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests: {storage: 5Gi}
+grafana:
+  enabled: true
+  nodeSelector: {workload: platform}
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  ingress: {enabled: false}
+  persistence:
+    enabled: true
+    storageClassName: local-path
+    size: 1Gi
+nodeExporter: {enabled: true}
+kubeStateMetrics: {enabled: true}
+kube-state-metrics:
+  nodeSelector: {workload: platform}
