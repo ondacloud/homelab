@@ -29,7 +29,7 @@ spec:
   vaultAuthRef: check
   type: kv-v2
   mount: secret
-  path: gitops-check
+  path: vault-check
   refreshAfter: 60s
   destination:
     create: true

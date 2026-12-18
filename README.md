@@ -7,7 +7,7 @@ GitOps repository for OndaCloud Kubernetes infrastructure.
 | apps/ | Child Argo CD Applications watched by homelab on main |
 | platform/ | Argo CD projects, root application and Vault prerequisites |
 | observability/ | Monitoring and logging configuration |
-| workloads/ | Workload manifests, including the GitOps check |
+| workloads/ | Workload manifests |
 
 ## Apply from the repository root
 
